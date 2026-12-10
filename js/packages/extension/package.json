@@ -2,5 +2,20 @@
   "name": "indimask-extension",
   "private": true,
   "version": "1.0.0",
-  "scripts": { "build": "echo", "test": "echo", "typecheck": "echo" }
+  "description": "Chrome extension: mask Indian PII before it reaches ChatGPT, Claude, Gemini or Copilot.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "zip": "node scripts/build.mjs --zip",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "indimask": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.43",
+    "happy-dom": "^21.0.4"
+  }
 }

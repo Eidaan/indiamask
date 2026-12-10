@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>indimask</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="24" height="24">
+    <h1>indimask</h1>
+    <label class="switch" title="Turn indimask on or off everywhere">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+  <p class="lead">Masks Aadhaar, PAN, UPI and other Indian personal data before it reaches the AI. Everything stays on this device.</p>
+  <section>
+    <label><input type="checkbox" id="site"> On for <b id="host">this site</b></label>
+    <label><input type="checkbox" id="maskOnPaste"> Mask when I paste</label>
+    <label><input type="checkbox" id="checkOnSend"> Check my message before it is sent</label>
+    <label><input type="checkbox" id="restoreReplies"> Show my real values in replies</label>
+  </section>
+  <details>
+    <summary>Data types</summary>
+    <div id="entities" class="grid"></div>
+  </details>
+  <section class="stats">
+    <div><b id="total">0</b><span>items masked</span></div>
+    <button id="forget" type="button">Forget masked values for this site</button>
+  </section>
+  <footer>No network access. Masked values live in memory and clear when the browser closes.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
