@@ -36,8 +36,8 @@
 {"id": "upi_known_psp", "text": "pay to ravi.k@okaxis", "expected": [{"type": "UPI_ID", "text": "ravi.k@okaxis"}]}
 {"id": "upi_phone_handle", "text": "9876543210@ybl pe bhej do", "expected": [{"type": "UPI_ID", "text": "9876543210@ybl"}]}
 {"id": "upi_trailing_period", "text": "UPI: shop@paytm.", "expected": [{"type": "UPI_ID", "text": "shop@paytm"}]}
-{"id": "upi_unknown_psp_context", "text": "UPI id: anita@newbank", "expected": [{"type": "UPI_ID", "text": "anita@newbank"}]}
-{"id": "upi_unknown_psp_no_context", "text": "handle anita@newbank", "expected": []}
+{"id": "upi_unknown_psp_context", "text": "UPI id: mansi@newbank", "expected": [{"type": "UPI_ID", "text": "mansi@newbank"}]}
+{"id": "upi_unknown_psp_no_context", "text": "handle mansi@newbank", "expected": []}
 {"id": "upi_not_email", "text": "mail ravi@okaxis.com", "expected": [{"type": "EMAIL", "text": "ravi@okaxis.com"}]}
 {"id": "phone_plain", "text": "call 9876543210", "expected": [{"type": "PHONE", "text": "9876543210"}]}
 {"id": "phone_plus91", "text": "Mobile: +91 98765 43210", "expected": [{"type": "PHONE", "text": "+91 98765 43210"}]}
@@ -74,12 +74,15 @@
 {"id": "abha_number", "text": "ABHA number 91-1234-5678-9012", "expected": [{"type": "ABHA", "text": "91-1234-5678-9012"}]}
 {"id": "abha_address", "text": "ABHA address ravi.k@abdm", "expected": [{"type": "ABHA", "text": "ravi.k@abdm"}]}
 {"id": "name_label", "text": "Name: Ravi Kumar Sharma S/o Mohan Lal", "expected": [{"type": "PERSON", "text": "Ravi Kumar Sharma"}, {"type": "PERSON", "text": "Mohan Lal"}]}
-{"id": "name_caps", "text": "NAME: SUNITA DEVI\nFather's Name: RAM PRASAD", "expected": [{"type": "PERSON", "text": "SUNITA DEVI"}, {"type": "PERSON", "text": "RAM PRASAD"}]}
+{"id": "name_caps", "text": "NAME: MANSI SHARMA\nFather's Name: RAM PRASAD", "expected": [{"type": "PERSON", "text": "MANSI SHARMA"}, {"type": "PERSON", "text": "RAM PRASAD"}]}
 {"id": "name_honorific", "text": "Please call Mr. R. K. Iyer today", "expected": [{"type": "PERSON", "text": "R. K. Iyer"}]}
 {"id": "name_honorific_road", "text": "Office on Dr. Ambedkar Road", "expected": [], "note": "road names are not people"}
 {"id": "name_hindi", "text": "नाम: रमेश कुमार", "expected": [{"type": "PERSON", "text": "रमेश कुमार"}]}
 {"id": "name_na", "text": "Nominee Name: NA", "expected": []}
 {"id": "address", "text": "Address: Flat 12, Shanti Nagar, Andheri East, Mumbai 400069\nPhone: 9876543210", "expected": [{"type": "ADDRESS", "text": "Flat 12, Shanti Nagar, Andheri East, Mumbai 400069"}, {"type": "PHONE", "text": "9876543210"}]}
+{"id": "address_lowercase_label", "text": "address: 12 \"Lake\" Road, Mumbai 400001", "expected": [{"type": "ADDRESS", "text": "12 \"Lake\" Road, Mumbai 400001"}]}
+{"id": "address_email_label", "text": "Email Address: mansi.sharma@example.com", "expected": [{"type": "EMAIL", "text": "mansi.sharma@example.com"}], "note": "an email address is not a postal address"}
+{"id": "address_ip_label", "text": "IP address: 10.20.30.40 on eth0", "expected": [], "note": "network addresses are not postal addresses"}
 {"id": "mixed_hinglish", "text": "Bhai mera PAN ABCPE1234F hai aur UPI ravi@ybl, number 98765 43210 pe call karo", "expected": [{"type": "PAN", "text": "ABCPE1234F"}, {"type": "UPI_ID", "text": "ravi@ybl"}, {"type": "PHONE", "text": "98765 43210"}]}
 {"id": "no_pii", "text": "The meeting is on 12/10/2026 at 10:30 for 2 hours, budget 1500000 INR.", "expected": []}
 {"id": "invoice_numbers", "text": "Invoice INV-2026-000123, PO 4500012345, amount 123456.78", "expected": []}

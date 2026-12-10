@@ -139,9 +139,9 @@ ent(type="PERSON", label="Person name", description="Names anchored by an Indian
     ],
     validator="person", base_score=85, context_boost=0, requires_context=False, canonical="name",
     partial={"style": "name"}, context=[])
-ADDR = "Address|Addr|Residential Address|Permanent Address|Present Address|Current Address|Correspondence Address|Communication Address|Billing Address|Shipping Address|Delivery Address|Ship To|Bill To|ADDRESS|पता"
+ADDR = "Address|Addr|Residential Address|Permanent Address|Present Address|Current Address|Correspondence Address|Communication Address|Billing Address|Shipping Address|Delivery Address|Ship To|Bill To|पता"
 ent(type="ADDRESS", label="Postal address", description="Address text after an address label, to the end of the line.",
-    patterns=[{"id": "address_label", "regex": r"(?<![A-Za-z])(?:" + ADDR + r")[ \u00A0]*[:\-][ \u00A0]*([^\n\r]{8,240}?)(?=[ \u00A0]*(?:\r?\n|$))", "group": 1}],
+    patterns=[{"id": "address_label", "flags": "i", "regex": r"(?<![A-Za-z])(?<!e-mail )(?<!email )(?<!mail )(?<!ip )(?<!mac )(?<!web )(?<!wallet )(?<!server )(?<!contract )(?:" + ADDR + r")[ \u00A0]*[:\-][ \u00A0]*([^\n\r]{8,240}?)(?=[ \u00A0]*(?:\r?\n|$))", "group": 1}],
     validator=None, base_score=80, context_boost=0, requires_context=False, canonical="trim",
     partial={"style": "none"}, context=[])
 

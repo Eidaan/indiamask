@@ -66,8 +66,9 @@ packages = ["src/indimask"]
 include = ["src/indimask", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src"]
 addopts = "-q --doctest-modules --import-mode=importlib"
+filterwarnings = ["error", "ignore:Using `httpx` with `starlette.testclient`"]
 doctest_optionflags = ["NORMALIZE_WHITESPACE"]
 
 [tool.coverage.run]

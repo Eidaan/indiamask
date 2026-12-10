@@ -990,7 +990,8 @@
       "patterns": [
         {
           "id": "address_label",
-          "regex": "(?<![A-Za-z])(?:Address|Addr|Residential Address|Permanent Address|Present Address|Current Address|Correspondence Address|Communication Address|Billing Address|Shipping Address|Delivery Address|Ship To|Bill To|ADDRESS|पता)[ \\u00A0]*[:\\-][ \\u00A0]*([^\\n\\r]{8,240}?)(?=[ \\u00A0]*(?:\\r?\\n|$))",
+          "flags": "i",
+          "regex": "(?<![A-Za-z])(?<!e-mail )(?<!email )(?<!mail )(?<!ip )(?<!mac )(?<!web )(?<!wallet )(?<!server )(?<!contract )(?:Address|Addr|Residential Address|Permanent Address|Present Address|Current Address|Correspondence Address|Communication Address|Billing Address|Shipping Address|Delivery Address|Ship To|Bill To|पता)[ \\u00A0]*[:\\-][ \\u00A0]*([^\\n\\r]{8,240}?)(?=[ \\u00A0]*(?:\\r?\\n|$))",
           "group": 1
         }
       ],

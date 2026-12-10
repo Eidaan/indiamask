@@ -16,10 +16,11 @@ from typing import Any, Literal, get_args
 from ._spec import load_spec
 from .analyzer import CustomRecognizer
 
-__all__ = ["ACTIONS", "Action", "EntityPolicy", "Policy", "PolicyError"]
+__all__ = ["ACTIONS", "PRESETS", "Action", "EntityPolicy", "Policy", "PolicyError"]
 
 Action = Literal["token", "redact", "partial", "hash", "allow"]
 ACTIONS: tuple[str, ...] = get_args(Action)
+PRESETS: Mapping[str, Action] = {"llm": "token", "logs": "hash", "display": "partial", "strict": "redact"}
 
 
 class PolicyError(ValueError):
@@ -63,10 +64,9 @@ class Policy:
 
     @classmethod
     def preset(cls, name: str) -> Policy:
-        actions: dict[str, Action] = {"llm": "token", "logs": "hash", "display": "partial", "strict": "redact"}
-        if name not in actions:
-            raise PolicyError(f"unknown preset {name!r}; choose from {sorted(actions)}")
-        return cls(default_action=actions[name], name=name)
+        if name not in PRESETS:
+            raise PolicyError(f"unknown preset {name!r}; choose from {sorted(PRESETS)}")
+        return cls(default_action=PRESETS[name], name=name)
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Policy:

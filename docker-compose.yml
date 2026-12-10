@@ -1,0 +1,17 @@
+# Local run of the API. Put real secrets in a .env file next to this one (it is git-ignored):
+#   INDIMASK_API_KEYS=<long random key>
+#   INDIMASK_VAULT_KEY=<output of: openssl rand -base64 32>
+#   INDIMASK_HASH_KEY=<another random value, only if you use the logs preset>
+services:
+  indimask:
+    build:
+      context: .
+      dockerfile: python/Dockerfile
+    image: indimask:local
+    ports: ["127.0.0.1:8080:8080"]
+    env_file: [.env]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

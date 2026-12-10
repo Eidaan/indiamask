@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import re
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
@@ -297,9 +298,12 @@ def _unmask_regex(vault: Vault, lenient: bool) -> re.Pattern[str]:
     )
 
 
-def unmask(text: str, vault: Vault, *, lenient: bool = True) -> str:
+def unmask(text: str, vault: Vault, *, lenient: bool = True, json_escape: bool = False) -> str:
     """Put real values back. ``lenient`` also accepts ``[ aadhaar_1 ]`` and bare ``AADHAAR_1``,
-    which LLMs sometimes produce. Unknown tokens are left untouched."""
+    which LLMs sometimes produce. Unknown tokens are left untouched.
+
+    ``json_escape`` escapes each restored value for use inside a JSON string, for tool-call
+    arguments that are JSON text (``"`` and ``\\`` in a value would otherwise break them)."""
     if not len(vault) or not text:
         return text
     rx = _unmask_regex(vault, lenient)
@@ -308,7 +312,9 @@ def unmask(text: str, vault: Vault, *, lenient: bool = True) -> str:
         t = m.group(1) or m.group(3)
         n = m.group(2) or m.group(4)
         value = vault.get(f"[{t.upper()}_{n}]")
-        return m.group(0) if value is None else value
+        if value is None:
+            return m.group(0)
+        return json.dumps(value, ensure_ascii=False)[1:-1] if json_escape else value
 
     return rx.sub(sub, text)
 
@@ -324,9 +330,10 @@ class StreamUnmasker:
 
     MAX_HOLD = 64
 
-    def __init__(self, vault: Vault, *, lenient: bool = True) -> None:
+    def __init__(self, vault: Vault, *, lenient: bool = True, json_escape: bool = False) -> None:
         self.vault = vault
         self.lenient = lenient
+        self.json_escape = json_escape
         self._buf = ""
 
     def _cut(self) -> int:
@@ -345,8 +352,8 @@ class StreamUnmasker:
         self._buf += chunk
         cut = self._cut()
         ready, self._buf = self._buf[:cut], self._buf[cut:]
-        return unmask(ready, self.vault, lenient=self.lenient)
+        return unmask(ready, self.vault, lenient=self.lenient, json_escape=self.json_escape)
 
     def flush(self) -> str:
-        out, self._buf = unmask(self._buf, self.vault, lenient=self.lenient), ""
+        out, self._buf = unmask(self._buf, self.vault, lenient=self.lenient, json_escape=self.json_escape), ""
         return out

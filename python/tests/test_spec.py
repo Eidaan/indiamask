@@ -12,7 +12,7 @@ def test_bundled_spec_matches_source(spec_dir):
 
     bundled = resources.files("indimask").joinpath("data/entities.json").read_text(encoding="utf-8")
     assert json.loads(bundled) == json.loads((spec_dir / "entities.json").read_text(encoding="utf-8")), (
-        "python/src/indimask/data/entities.json is stale: run `python scripts/sync_spec.py`"
+        "python/src/indimask/data/entities.json is stale: run `python python/scripts/sync_spec.py`"
     )
 
 

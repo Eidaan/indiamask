@@ -48,8 +48,8 @@ c("bank_account_hinglish", "mera khata 001234567890 hai", ("BANK_ACCOUNT", "0012
 c("upi_known_psp", "pay to ravi.k@okaxis", ("UPI_ID", "ravi.k@okaxis"))
 c("upi_phone_handle", "9876543210@ybl pe bhej do", ("UPI_ID", "9876543210@ybl"))
 c("upi_trailing_period", "UPI: shop@paytm.", ("UPI_ID", "shop@paytm"))
-c("upi_unknown_psp_context", "UPI id: anita@newbank", ("UPI_ID", "anita@newbank"))
-c("upi_unknown_psp_no_context", "handle anita@newbank")
+c("upi_unknown_psp_context", "UPI id: mansi@newbank", ("UPI_ID", "mansi@newbank"))
+c("upi_unknown_psp_no_context", "handle mansi@newbank")
 c("upi_not_email", "mail ravi@okaxis.com", ("EMAIL", "ravi@okaxis.com"))
 # Phone
 c("phone_plain", "call 9876543210", ("PHONE", "9876543210"))
@@ -94,13 +94,16 @@ c("abha_number", "ABHA number 91-1234-5678-9012", ("ABHA", "91-1234-5678-9012"))
 c("abha_address", "ABHA address ravi.k@abdm", ("ABHA", "ravi.k@abdm"))
 # Names and addresses
 c("name_label", "Name: Ravi Kumar Sharma S/o Mohan Lal", ("PERSON", "Ravi Kumar Sharma"), ("PERSON", "Mohan Lal"))
-c("name_caps", "NAME: SUNITA DEVI\nFather's Name: RAM PRASAD", ("PERSON", "SUNITA DEVI"), ("PERSON", "RAM PRASAD"))
+c("name_caps", "NAME: MANSI SHARMA\nFather's Name: RAM PRASAD", ("PERSON", "MANSI SHARMA"), ("PERSON", "RAM PRASAD"))
 c("name_honorific", "Please call Mr. R. K. Iyer today", ("PERSON", "R. K. Iyer"))
 c("name_honorific_road", "Office on Dr. Ambedkar Road", note="road names are not people")
 c("name_hindi", "नाम: रमेश कुमार", ("PERSON", "रमेश कुमार"))
 c("name_na", "Nominee Name: NA")
 c("address", "Address: Flat 12, Shanti Nagar, Andheri East, Mumbai 400069\nPhone: 9876543210",
   ("ADDRESS", "Flat 12, Shanti Nagar, Andheri East, Mumbai 400069"), ("PHONE", "9876543210"))
+c("address_lowercase_label", 'address: 12 "Lake" Road, Mumbai 400001', ("ADDRESS", '12 "Lake" Road, Mumbai 400001'))
+c("address_email_label", "Email Address: mansi.sharma@example.com", ("EMAIL", "mansi.sharma@example.com"), note="an email address is not a postal address")
+c("address_ip_label", "IP address: 10.20.30.40 on eth0", note="network addresses are not postal addresses")
 # Mixed
 c("mixed_hinglish", "Bhai mera PAN ABCPE1234F hai aur UPI ravi@ybl, number 98765 43210 pe call karo",
   ("PAN", "ABCPE1234F"), ("UPI_ID", "ravi@ybl"), ("PHONE", "98765 43210"))
