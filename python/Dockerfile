@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1.7
 # indimask HTTP API. Build from the repository root:
 #   docker build -f python/Dockerfile -t indimask .
-FROM python:3.12-slim AS build
+FROM python:3.13-slim AS build
 WORKDIR /src
 RUN pip install --no-cache-dir build==1.2.2
 COPY python/ ./
 RUN python -m build --wheel --outdir /dist
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     INDIMASK_HOST=0.0.0.0 INDIMASK_PORT=8080
 RUN groupadd --system --gid 10001 indimask \
