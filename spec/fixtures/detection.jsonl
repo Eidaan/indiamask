@@ -77,12 +77,20 @@
 {"id": "name_caps", "text": "NAME: MANSI SHARMA\nFather's Name: RAM PRASAD", "expected": [{"type": "PERSON", "text": "MANSI SHARMA"}, {"type": "PERSON", "text": "RAM PRASAD"}]}
 {"id": "name_honorific", "text": "Please call Mr. R. K. Iyer today", "expected": [{"type": "PERSON", "text": "R. K. Iyer"}]}
 {"id": "name_honorific_road", "text": "Office on Dr. Ambedkar Road", "expected": [], "note": "road names are not people"}
+{"id": "name_sentence_end", "text": "Attending: Dr. Eidaan Gupta. Aadhaar VID was used.", "expected": [{"type": "PERSON", "text": "Eidaan Gupta"}], "note": "a full stop ends a name"}
+{"id": "name_before_relation", "text": "Applicant Mansi Sharma D/o Eidaan Ansari has signed.", "expected": [{"type": "PERSON", "text": "Mansi Sharma"}, {"type": "PERSON", "text": "Eidaan Ansari"}]}
+{"id": "name_initials_joined", "text": "Contact Mr. R.K. Iyer for keys", "expected": [{"type": "PERSON", "text": "R.K. Iyer"}]}
 {"id": "name_hindi", "text": "नाम: रमेश कुमार", "expected": [{"type": "PERSON", "text": "रमेश कुमार"}]}
 {"id": "name_na", "text": "Nominee Name: NA", "expected": []}
 {"id": "address", "text": "Address: Flat 12, Shanti Nagar, Andheri East, Mumbai 400069\nPhone: 9876543210", "expected": [{"type": "ADDRESS", "text": "Flat 12, Shanti Nagar, Andheri East, Mumbai 400069"}, {"type": "PHONE", "text": "9876543210"}]}
 {"id": "address_lowercase_label", "text": "address: 12 \"Lake\" Road, Mumbai 400001", "expected": [{"type": "ADDRESS", "text": "12 \"Lake\" Road, Mumbai 400001"}]}
 {"id": "address_email_label", "text": "Email Address: mansi.sharma@example.com", "expected": [{"type": "EMAIL", "text": "mansi.sharma@example.com"}], "note": "an email address is not a postal address"}
 {"id": "address_ip_label", "text": "IP address: 10.20.30.40 on eth0", "expected": [], "note": "network addresses are not postal addresses"}
+{"id": "phone_glued_91_no_context", "text": "Reference 918788524316 could not be matched", "expected": [], "note": "91 glued to 10 digits needs phone context"}
+{"id": "phone_glued_91_context", "text": "mobile 918788524316", "expected": [{"type": "PHONE", "text": "918788524316"}]}
+{"id": "aadhaar_or_phone_with_phone_context", "text": "mobile 918765432103", "expected": [{"type": "PHONE", "text": "918765432103"}], "note": "valid Aadhaar checksum, but 91 plus a mobile number and phone context"}
+{"id": "aadhaar_or_phone_with_aadhaar_context", "text": "Aadhaar 918765432103", "expected": [{"type": "AADHAAR", "text": "918765432103"}]}
+{"id": "aadhaar_or_phone_no_context", "text": "ref 918765432103", "expected": [{"type": "AADHAAR", "text": "918765432103"}], "note": "masked either way"}
 {"id": "mixed_hinglish", "text": "Bhai mera PAN ABCPE1234F hai aur UPI ravi@ybl, number 98765 43210 pe call karo", "expected": [{"type": "PAN", "text": "ABCPE1234F"}, {"type": "UPI_ID", "text": "ravi@ybl"}, {"type": "PHONE", "text": "98765 43210"}]}
 {"id": "no_pii", "text": "The meeting is on 12/10/2026 at 10:30 for 2 hours, budget 1500000 INR.", "expected": []}
 {"id": "invoice_numbers", "text": "Invoice INV-2026-000123, PO 4500012345, amount 123456.78", "expected": []}

@@ -97,6 +97,9 @@ c("name_label", "Name: Ravi Kumar Sharma S/o Mohan Lal", ("PERSON", "Ravi Kumar 
 c("name_caps", "NAME: MANSI SHARMA\nFather's Name: RAM PRASAD", ("PERSON", "MANSI SHARMA"), ("PERSON", "RAM PRASAD"))
 c("name_honorific", "Please call Mr. R. K. Iyer today", ("PERSON", "R. K. Iyer"))
 c("name_honorific_road", "Office on Dr. Ambedkar Road", note="road names are not people")
+c("name_sentence_end", "Attending: Dr. Eidaan Gupta. Aadhaar VID was used.", ("PERSON", "Eidaan Gupta"), note="a full stop ends a name")
+c("name_before_relation", "Applicant Mansi Sharma D/o Eidaan Ansari has signed.", ("PERSON", "Mansi Sharma"), ("PERSON", "Eidaan Ansari"))
+c("name_initials_joined", "Contact Mr. R.K. Iyer for keys", ("PERSON", "R.K. Iyer"))
 c("name_hindi", "नाम: रमेश कुमार", ("PERSON", "रमेश कुमार"))
 c("name_na", "Nominee Name: NA")
 c("address", "Address: Flat 12, Shanti Nagar, Andheri East, Mumbai 400069\nPhone: 9876543210",
@@ -104,6 +107,11 @@ c("address", "Address: Flat 12, Shanti Nagar, Andheri East, Mumbai 400069\nPhone
 c("address_lowercase_label", 'address: 12 "Lake" Road, Mumbai 400001', ("ADDRESS", '12 "Lake" Road, Mumbai 400001'))
 c("address_email_label", "Email Address: mansi.sharma@example.com", ("EMAIL", "mansi.sharma@example.com"), note="an email address is not a postal address")
 c("address_ip_label", "IP address: 10.20.30.40 on eth0", note="network addresses are not postal addresses")
+c("phone_glued_91_no_context", "Reference 918788524316 could not be matched", note="91 glued to 10 digits needs phone context")
+c("phone_glued_91_context", "mobile 918788524316", ("PHONE", "918788524316"))
+c("aadhaar_or_phone_with_phone_context", "mobile 918765432103", ("PHONE", "918765432103"), note="valid Aadhaar checksum, but 91 plus a mobile number and phone context")
+c("aadhaar_or_phone_with_aadhaar_context", "Aadhaar 918765432103", ("AADHAAR", "918765432103"))
+c("aadhaar_or_phone_no_context", "ref 918765432103", ("AADHAAR", "918765432103"), note="masked either way")
 # Mixed
 c("mixed_hinglish", "Bhai mera PAN ABCPE1234F hai aur UPI ravi@ybl, number 98765 43210 pe call karo",
   ("PAN", "ABCPE1234F"), ("UPI_ID", "ravi@ybl"), ("PHONE", "98765 43210"))

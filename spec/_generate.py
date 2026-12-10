@@ -117,7 +117,13 @@ ent(type="ABHA", label="ABHA health ID", description="14-digit ABHA number (need
     validator=None, base_score=40, context_boost=55, requires_context=True, canonical="lower",
     partial={"style": "last_n", "keep": 4}, context=ctx("abha", "health id", "abha number", "health account", "आभा", "ndhm", "abdm"))
 
-NAME = r"([A-Z][A-Za-z'.]*(?:[ \u00A0][A-Z][A-Za-z'.]*){0,4})(?![A-Za-z'./-])"
+TOK = r"[A-Z](?:\.(?:[A-Z]\.)*|[A-Za-z']*)"
+NAME_CORE = r"(" + TOK + r"(?:[ \u00A0]" + TOK + r"){0,4})"
+NAME = NAME_CORE + r"(?![A-Za-z'/-])(?!\.[A-Za-z])"
+_ROLES = ("Applicant Deponent Borrower Co-Borrower Guarantor Nominee Patient Customer Employee Tenant Landlord Owner "
+          "Holder Insured Proposer Member Student Candidate Witness Accused Plaintiff Defendant Petitioner Respondent "
+          "Mr Mrs Ms Shri Smt Kumari Dr Sri I We Name").split()
+ROLE = "|".join(_ROLES + [r.upper() for r in _ROLES])
 LABELS = ["Name", "Full Name", "Customer Name", "Account Holder", "Account Holder Name", "Holder Name", "Employee Name",
           "Applicant", "Applicant Name", "Beneficiary", "Beneficiary Name", "Father's Name", "Fathers Name", "Father Name",
           "Mother's Name", "Mother Name", "Spouse Name", "Husband's Name", "Nominee", "Nominee Name", "Payee", "Payee Name",
@@ -134,6 +140,7 @@ ent(type="PERSON", label="Person name", description="Names anchored by an Indian
     patterns=[
         {"id": "person_label", "regex": r"(?<![A-Za-z])(?:" + label_alt + r")[ \u00A0]*[:\-][ \u00A0]*" + NAME, "group": 1},
         {"id": "person_honorific", "regex": r"(?<![A-Za-z])(?:" + HON + r")\.?[ \u00A0]+" + NAME, "group": 1, "base_score": 75},
+        {"id": "person_before_relation", "regex": r"(?<![A-Za-z0-9])(?!(?:" + ROLE + r")(?![A-Za-z]))" + NAME_CORE + r"(?=[ \u00A0]+(?:" + REL + r")(?![A-Za-z]))", "group": 1},
         {"id": "person_relation", "regex": r"(?<![A-Za-z])(?:" + REL + r")[ \u00A0]*[:.\-]?[ \u00A0]*" + NAME, "group": 1},
         {"id": "person_label_hi", "regex": r"(?:नाम|पिता का नाम|माता का नाम)[ \u00A0]*[:\-][ \u00A0]*([ऀ-ॿ]+(?:[ \u00A0][ऀ-ॿ]+){0,3})", "group": 1},
     ],

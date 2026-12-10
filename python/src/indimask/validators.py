@@ -99,6 +99,8 @@ def v_aadhaar(value: str, lists: Lists) -> int | None:
     d = _digits(value)
     if len(d) != 12 or d[0] in "01" or len(set(d)) == 1 or not verhoeff_ok(d):
         return None
+    if d[:2] == "91" and d[2] in "6789" and len(value.strip()) == 12:
+        return -20  # also reads as +91 and a mobile number; let phone context decide
     return 0
 
 
@@ -157,6 +159,9 @@ def v_phone(value: str, lists: Lists) -> int | None:
         prefixed = value.lstrip().startswith("+")
     if len(d) != 10 or d[0] not in "6789" or len(set(d)) <= 2:
         return None
+    v = value.strip()
+    if v[:2] == "91" and v[2:3].isdigit():
+        return -15  # "91" glued to 10 digits looks like any 12-digit reference; needs context
     return 20 if prefixed else 0
 
 

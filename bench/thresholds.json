@@ -1,0 +1,27 @@
+{
+  "_note": "CI fails if indimask scores below these on the default corpus (seed 7). PHONE is lower on purpose: the corpus holds shipment numbers that look exactly like mobile numbers.",
+  "micro_f1": 0.95,
+  "masked_char_recall": 0.995,
+  "per_type_f1": {
+    "AADHAAR": 0.98,
+    "AADHAAR_VID": 0.98,
+    "PAN": 0.98,
+    "TAN": 0.98,
+    "GSTIN": 0.98,
+    "IFSC": 0.98,
+    "BANK_ACCOUNT": 0.98,
+    "UPI_ID": 0.98,
+    "EMAIL": 0.98,
+    "CREDIT_CARD": 0.98,
+    "VOTER_ID": 0.98,
+    "PASSPORT": 0.98,
+    "DRIVING_LICENCE": 0.98,
+    "VEHICLE_REG": 0.98,
+    "PIN_CODE": 0.98,
+    "UAN": 0.98,
+    "ABHA": 0.98,
+    "PERSON": 0.98,
+    "ADDRESS": 0.98,
+    "PHONE": 0.85
+  }
+}

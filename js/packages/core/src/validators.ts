@@ -87,6 +87,8 @@ const list = (lists: Lists, name: string): ReadonlySet<string> => lists[name] ??
 function aadhaar(v: string): number | null {
   const d = digitsOf(v);
   if (d.length !== 12 || d[0] === "0" || d[0] === "1" || distinct(d) === 1 || !verhoeffOk(d)) return null;
+  // also reads as +91 and a mobile number; let phone context decide
+  if (d.startsWith("91") && "6789".includes(d[2] as string) && v.trim().length === 12) return -20;
   return 0;
 }
 
@@ -132,6 +134,9 @@ function phone(v: string): number | null {
   else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
   else prefixed = v.trimStart().startsWith("+");
   if (d.length !== 10 || !"6789".includes(d[0] as string) || distinct(d) <= 2) return null;
+  const t = v.trim();
+  // "91" glued to 10 digits looks like any 12-digit reference; needs context
+  if (t.startsWith("91") && t.length > 2 && t.charCodeAt(2) >= 48 && t.charCodeAt(2) <= 57) return -15;
   return prefixed ? 20 : 0;
 }
 
