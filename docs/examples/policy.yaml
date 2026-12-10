@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../spec/policy.schema.json
+# Example policy for a support-ticket pipeline: tokens for the LLM, but keep company identifiers.
+version: 1
+name: support-tickets
+preset: llm
+min_score: 0.5
+entities:
+  GSTIN: allow            # our customers' GSTINs are business identifiers, not personal data
+  PIN_CODE:
+    enabled: false        # city level is fine for routing
+  CREDIT_CARD: redact     # never round-trip card numbers, even as tokens
+  PERSON:
+    min_score: 0.7        # only names with a strong label or relation
+allow_values:
+  - support@example.com
+custom:
+  - type: TICKET_ID
+    pattern: "\\bTKT-[0-9]{6}\\b"
+    score: 0.95
+  - type: EMPLOYEE_ID
+    pattern: "\\bDX[0-9]{5}\\b"
+    context: [employee, emp id, staff]
+    requires_context: true

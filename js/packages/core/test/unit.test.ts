@@ -66,7 +66,7 @@ describe("api", () => {
   });
 
   it("round trips", () => {
-    const t = "PAN ABCPE1234F, Aadhaar 2345 6789 0124, UPI ravi@ybl";
+    const t = "PAN ABCPE1234F, Aadhaar 2345 6789 0124, UPI eidaan@ybl";
     const r = mask(t);
     expect(r.found).toBe(true);
     expect(r.text).not.toContain("ABCPE1234F");
@@ -123,7 +123,7 @@ describe("api", () => {
   });
 
   it("analyzer options and limits", () => {
-    expect(detect("PAN ABCPE1234F ravi@ybl", { entities: ["PAN"] }).map((e) => e.type)).toEqual(["PAN"]);
+    expect(detect("PAN ABCPE1234F eidaan@ybl", { entities: ["PAN"] }).map((e) => e.type)).toEqual(["PAN"]);
     expect(detect("call 9876543210", { minScore: 0.95 })).toEqual([]);
     expect(() => new Analyzer({ entities: ["NOPE"] })).toThrow(/unknown entity/);
     expect(() => new Analyzer({ maxChars: 3 }).analyze("abcd")).toThrow(RangeError);
@@ -148,7 +148,7 @@ describe("api", () => {
   });
 
   it("stream unmasker", () => {
-    const r = mask("PAN ABCPE1234F and ravi@ybl");
+    const r = mask("PAN ABCPE1234F and eidaan@ybl");
     const s = new StreamUnmasker(r.vault);
     const reply = "Okay [PAN_1] / UPI_ID_1 and trailing words";
     let out = "";
@@ -161,7 +161,7 @@ describe("api", () => {
 
   it("partial styles", () => {
     const p = Policy.preset("display");
-    expect(mask("Name: Ravi Kumar", { policy: p }).text).toBe("Name: R*** K***");
+    expect(mask("Name: Eidaan Ansari", { policy: p }).text).toBe("Name: E*** A***");
     expect(mask("IFSC SBIN0001234", { policy: p }).text).toBe("IFSC [IFSC]");
   });
 });
@@ -239,5 +239,24 @@ describe("vault", () => {
     '{"version":1,"entries":[5]}',
   ])("rejects %s", (bad) => {
     expect(() => Vault.fromJSON(bad)).toThrow(VaultError);
+  });
+});
+
+describe("json helpers", () => {
+  it("unmask with jsonEscape keeps tool arguments valid JSON", () => {
+    const v = new Vault();
+    const tok = v.tokenFor("PERSON", 'mansi "m" sharma', 'Mansi "M" Sharma\\');
+    const args = `{"name": "${tok}"}`;
+    expect(JSON.parse(unmask(args, v, { jsonEscape: true }))).toEqual({ name: 'Mansi "M" Sharma\\' });
+    const s = new StreamUnmasker(v, { jsonEscape: true });
+    const out = s.feed(args.slice(0, 12)) + s.feed(args.slice(12)) + s.flush();
+    expect(JSON.parse(out).name).toBe('Mansi "M" Sharma\\');
+  });
+
+  it("maskJson honours skipKeys", () => {
+    expect(maskJson({ pan: "ABCPE1234F", id: "ABCPE1234F" }, { skipKeys: ["id"] }).value).toEqual({
+      pan: "[PAN_1]",
+      id: "ABCPE1234F",
+    });
   });
 });

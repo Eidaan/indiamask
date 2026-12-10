@@ -16,7 +16,7 @@ from indimask import (
     unmask,
 )
 
-TEXT = "PAN ABCPE1234F, Aadhaar 2345 6789 0124, UPI ravi@ybl"
+TEXT = "PAN ABCPE1234F, Aadhaar 2345 6789 0124, UPI eidaan@ybl"
 
 
 def test_roundtrip_restores_original():
@@ -39,7 +39,7 @@ def test_audit_has_no_values():
     audit = r.audit()
     flat = repr(audit)
     assert "ABCPE1234F" not in flat
-    assert "ravi" not in flat
+    assert "eidaan" not in flat
     assert audit["entities"] == {"AADHAAR": 1, "PAN": 1, "UPI_ID": 1}
     assert audit["actions"] == {"token": 3}
     assert r.found
@@ -126,5 +126,23 @@ def test_unmask_empty_vault_is_noop():
 
 def test_partial_styles():
     p = Policy.preset("display")
-    assert mask("Name: Ravi Kumar", policy=p).text == "Name: R*** K***"
+    assert mask("Name: Eidaan Ansari", policy=p).text == "Name: E*** A***"
     assert mask("IFSC SBIN0001234", policy=p).text == "IFSC [IFSC]"
+
+
+def test_unmask_json_escape_keeps_json_valid():
+    import json
+
+    v = Vault()
+    tok = v.token_for("PERSON", 'mansi "m" sharma', 'Mansi "M" Sharma\\')
+    args = '{"name": "' + tok + '"}'
+    assert json.loads(unmask(args, v, json_escape=True)) == {"name": 'Mansi "M" Sharma\\'}
+    s = StreamUnmasker(v, json_escape=True)
+    assert json.loads(s.feed(args[:12]) + s.feed(args[12:]) + s.flush())["name"] == 'Mansi "M" Sharma\\'
+
+
+def test_module_mask_json_skip_keys():
+    from indimask import mask_json
+
+    r = mask_json({"pan": "ABCPE1234F", "id": "ABCPE1234F"}, skip_keys=["id"])
+    assert r.value == {"pan": "[PAN_1]", "id": "ABCPE1234F"}

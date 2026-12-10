@@ -24,7 +24,7 @@ export {
   maskJson,
   unmask,
 } from "./masking.js";
-export type { AuditRecord, MaskOptions, MaskedEntity, MaskerOptions } from "./masking.js";
+export type { AuditRecord, MaskOptions, MaskedEntity, MaskerOptions, UnmaskOptions } from "./masking.js";
 export { ACTIONS, Policy, PolicyError } from "./policy.js";
 export type { Action, EntityPolicy, PolicyDocument } from "./policy.js";
 export { Vault, VaultError, formatToken } from "./vault.js";

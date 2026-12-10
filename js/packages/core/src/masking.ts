@@ -226,13 +226,21 @@ export interface MaskOptions {
   hashKey?: string | Uint8Array;
 }
 
+export interface UnmaskOptions {
+  /** Also accept `[ aadhaar_1 ]` and bare `AADHAAR_1` (default true). */
+  lenient?: boolean;
+  /** Escape each restored value for use inside a JSON string (tool-call arguments). */
+  jsonEscape?: boolean;
+}
+
 /** One-call masking. For repeated calls build a `Masker` once. */
 export function mask(text: string, opts: MaskOptions = {}): MaskResult {
   return getMasker(opts.policy, opts.hashKey).mask(text, opts.vault);
 }
 
-export function maskJson<T>(value: T, opts: MaskOptions = {}): JsonMaskResult<T> {
-  return getMasker(opts.policy, opts.hashKey).maskJson(value, opts.vault);
+export function maskJson<T>(value: T, opts: MaskOptions & { skipKeys?: Iterable<string> } = {}): JsonMaskResult<T> {
+  const extra = opts.skipKeys === undefined ? {} : { skipKeys: opts.skipKeys };
+  return getMasker(opts.policy, opts.hashKey).maskJson(value, opts.vault, extra);
 }
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -247,16 +255,18 @@ function unmaskRegex(vault: Vault, lenient: boolean): RegExp {
 
 /**
  * Put real values back. `lenient` also accepts `[ aadhaar_1 ]` and bare `AADHAAR_1`, which LLMs
- * sometimes produce. Unknown tokens are left untouched.
+ * sometimes produce. Unknown tokens are left untouched. `jsonEscape` escapes each restored value
+ * for use inside a JSON string, for tool-call arguments that are JSON text.
  */
-export function unmask(text: string, vault: Vault, opts: { lenient?: boolean } = {}): string {
+export function unmask(text: string, vault: Vault, opts: UnmaskOptions = {}): string {
   if (vault.size === 0 || !text) return text;
   const rx = unmaskRegex(vault, opts.lenient ?? true);
   return text.replace(rx, (m: string, t1?: string, n1?: string, t2?: string, n2?: string) => {
     const t = t1 || t2;
     const n = n1 || n2;
     const value = vault.get(`[${(t as string).toUpperCase()}_${n}]`);
-    return value === undefined ? m : value;
+    if (value === undefined) return m;
+    return opts.jsonEscape ? JSON.stringify(value).slice(1, -1) : value;
   });
 }
 
@@ -270,7 +280,7 @@ export class StreamUnmasker {
 
   constructor(
     readonly vault: Vault,
-    private readonly opts: { lenient?: boolean } = {},
+    private readonly opts: UnmaskOptions = {},
   ) {}
 
   private cut(): number {

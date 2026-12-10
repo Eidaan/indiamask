@@ -1,0 +1,195 @@
+name: Release
+
+# Runs only when a maintainer pushes a tag like v1.0.0. Each publish job uses a protected
+# environment (pypi, npm, ghcr) so nothing goes public until a reviewer approves it in GitHub.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Versions match the tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: v
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          py=$(python3 -c "import re;print(re.search(r'\"(.+)\"', open('python/src/indimask/_version.py').read()).group(1))")
+          js=$(node -p "require('./js/packages/core/package.json').version")
+          ext=$(node -p "require('./js/packages/extension/package.json').version")
+          ts=$(sed -n 's/^export const VERSION = "\(.*\)";/\1/p' js/packages/core/src/index.ts)
+          test "$tag" = "$ts"
+          echo "tag=$tag python=$py npm=$js extension=$ext"
+          test "$tag" = "$py" && test "$tag" = "$js" && test "$tag" = "$ext"
+          grep -q "^## \[$tag\]" CHANGELOG.md
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build artifacts
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - name: Python sdist and wheel
+        run: |
+          python -m pip install build==1.2.2 twine
+          python -m build python --outdir dist/python
+          twine check --strict dist/python/*
+      - name: npm tarball and extension zip
+        working-directory: js
+        run: |
+          npm ci
+          npm run build
+          npm test
+          mkdir -p ../dist/npm ../dist/extension
+          npm pack -w indimask --pack-destination ../dist/npm
+          npm run zip -w indimask-extension
+          mv packages/extension/*.zip ../dist/extension/
+      - name: Checksums
+        run: cd dist && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/python/*, dist/npm/*, dist/extension/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 30
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/indimask/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/python
+
+  npm:
+    name: Publish to npm
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/indimask
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: npm publish dist/npm/indimask-*.tgz --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  image:
+    name: Publish server image to GHCR
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: ghcr
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: python/Dockerfile
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          sbom: true
+          provenance: mode=max
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/${{ github.repository }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  github-release:
+    name: GitHub release
+    needs: [verify, pypi, npm, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Release notes from CHANGELOG
+        run: |
+          v="${{ needs.verify.outputs.version }}"
+          awk -v v="$v" '$0 ~ "^## \\["v"\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md dist/python/* dist/npm/* dist/extension/* dist/SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}

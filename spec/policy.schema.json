@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Eidaan/indimask/blob/main/spec/policy.schema.json",
+  "title": "indimask policy",
+  "description": "What to detect and how to replace it. Accepted by Policy.from_dict / Policy.fromObject, the CLI --policy flag and the server's INDIMASK_POLICY_FILE.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "preset": {
+      "enum": [
+        "llm",
+        "logs",
+        "display",
+        "strict"
+      ],
+      "description": "Start from a preset, then apply the other keys."
+    },
+    "min_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "default_action": {
+      "$ref": "#/$defs/action"
+    },
+    "entities": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/action"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "$ref": "#/$defs/action"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "min_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        ]
+      },
+      "description": "Per type overrides. Built-in types: AADHAAR, AADHAAR_VID, PAN, TAN, GSTIN, IFSC, BANK_ACCOUNT, UPI_ID, PHONE, EMAIL, CREDIT_CARD, VOTER_ID, PASSPORT, DRIVING_LICENCE, VEHICLE_REG, PIN_CODE, UAN, ABHA, PERSON, ADDRESS. Custom types must be declared in custom."
+    },
+    "allow_values": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Values that are never masked, compared after canonicalisation."
+    },
+    "custom": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "pattern"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression that works in both Python and JavaScript."
+          },
+          "flags": {
+            "type": "string",
+            "pattern": "^[im]{0,2}$"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.9
+          },
+          "context": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requires_context": {
+            "type": "boolean",
+            "default": false
+          },
+          "group": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "enum": [
+        "token",
+        "redact",
+        "partial",
+        "hash",
+        "allow"
+      ]
+    }
+  }
+}

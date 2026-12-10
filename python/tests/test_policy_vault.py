@@ -75,7 +75,7 @@ def test_custom_recognizer_context():
 
 
 def test_analyzer_entity_filter_and_limits():
-    assert [e.type for e in detect("PAN ABCPE1234F ravi@ybl", entities=["PAN"])] == ["PAN"]
+    assert [e.type for e in detect("PAN ABCPE1234F eidaan@ybl", entities=["PAN"])] == ["PAN"]
     with pytest.raises(ValueError):
         Analyzer(entities=["NOPE"])
     with pytest.raises(ValueError):

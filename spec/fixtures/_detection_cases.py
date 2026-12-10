@@ -45,12 +45,12 @@ c("bank_account_grouped", "account number 3021 4567 8901 23", ("BANK_ACCOUNT", "
 c("bank_account_no_context", "Order 50100123456789 shipped")
 c("bank_account_hinglish", "mera khata 001234567890 hai", ("BANK_ACCOUNT", "001234567890"))
 # UPI
-c("upi_known_psp", "pay to ravi.k@okaxis", ("UPI_ID", "ravi.k@okaxis"))
+c("upi_known_psp", "pay to eidaan.k@okaxis", ("UPI_ID", "eidaan.k@okaxis"))
 c("upi_phone_handle", "9876543210@ybl pe bhej do", ("UPI_ID", "9876543210@ybl"))
 c("upi_trailing_period", "UPI: shop@paytm.", ("UPI_ID", "shop@paytm"))
 c("upi_unknown_psp_context", "UPI id: mansi@newbank", ("UPI_ID", "mansi@newbank"))
 c("upi_unknown_psp_no_context", "handle mansi@newbank")
-c("upi_not_email", "mail ravi@okaxis.com", ("EMAIL", "ravi@okaxis.com"))
+c("upi_not_email", "mail eidaan@okaxis.com", ("EMAIL", "eidaan@okaxis.com"))
 # Phone
 c("phone_plain", "call 9876543210", ("PHONE", "9876543210"))
 c("phone_plus91", "Mobile: +91 98765 43210", ("PHONE", "+91 98765 43210"))
@@ -61,7 +61,7 @@ c("phone_starts_5", "call 5876543210")
 c("phone_repeated", "dial 9999999999")
 c("phone_in_longer_number", "id 198765432101")
 # Email
-c("email", "write to ravi.sharma@example.co.in.", ("EMAIL", "ravi.sharma@example.co.in"))
+c("email", "write to eidaan.sharma@example.co.in.", ("EMAIL", "eidaan.sharma@example.co.in"))
 c("email_plus", "a.b+tag@mail.example.org", ("EMAIL", "a.b+tag@mail.example.org"))
 # Cards
 c("card_visa", "Card 4111 1111 1111 1111", ("CREDIT_CARD", "4111 1111 1111 1111"))
@@ -91,9 +91,9 @@ c("pin_no_context", "qty 400069 units")
 c("uan", "UAN: 100123456789", ("UAN", "100123456789"))
 c("uan_no_context_not_aadhaar", "id 100123456789", note="starts with 1, not an Aadhaar")
 c("abha_number", "ABHA number 91-1234-5678-9012", ("ABHA", "91-1234-5678-9012"))
-c("abha_address", "ABHA address ravi.k@abdm", ("ABHA", "ravi.k@abdm"))
+c("abha_address", "ABHA address eidaan.k@abdm", ("ABHA", "eidaan.k@abdm"))
 # Names and addresses
-c("name_label", "Name: Ravi Kumar Sharma S/o Mohan Lal", ("PERSON", "Ravi Kumar Sharma"), ("PERSON", "Mohan Lal"))
+c("name_label", "Name: Mansi K Sharma D/o Eidaan Ansari", ("PERSON", "Mansi K Sharma"), ("PERSON", "Eidaan Ansari"))
 c("name_caps", "NAME: MANSI SHARMA\nFather's Name: RAM PRASAD", ("PERSON", "MANSI SHARMA"), ("PERSON", "RAM PRASAD"))
 c("name_honorific", "Please call Mr. R. K. Iyer today", ("PERSON", "R. K. Iyer"))
 c("name_honorific_road", "Office on Dr. Ambedkar Road", note="road names are not people")
@@ -113,8 +113,8 @@ c("aadhaar_or_phone_with_phone_context", "mobile 918765432103", ("PHONE", "91876
 c("aadhaar_or_phone_with_aadhaar_context", "Aadhaar 918765432103", ("AADHAAR", "918765432103"))
 c("aadhaar_or_phone_no_context", "ref 918765432103", ("AADHAAR", "918765432103"), note="masked either way")
 # Mixed
-c("mixed_hinglish", "Bhai mera PAN ABCPE1234F hai aur UPI ravi@ybl, number 98765 43210 pe call karo",
-  ("PAN", "ABCPE1234F"), ("UPI_ID", "ravi@ybl"), ("PHONE", "98765 43210"))
+c("mixed_hinglish", "Bhai mera PAN ABCPE1234F hai aur UPI eidaan@ybl, number 98765 43210 pe call karo",
+  ("PAN", "ABCPE1234F"), ("UPI_ID", "eidaan@ybl"), ("PHONE", "98765 43210"))
 c("no_pii", "The meeting is on 12/10/2026 at 10:30 for 2 hours, budget 1500000 INR.")
 c("invoice_numbers", "Invoice INV-2026-000123, PO 4500012345, amount 123456.78")
 c("emoji_offsets", "🙂 PAN ABCPE1234F 🙂", ("PAN", "ABCPE1234F"))

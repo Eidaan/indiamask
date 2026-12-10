@@ -277,10 +277,15 @@ def mask(
 
 
 def mask_json(
-    value: Any, *, policy: Policy | None = None, vault: Vault | None = None, hash_key: bytes | str | None = None
+    value: Any,
+    *,
+    policy: Policy | None = None,
+    vault: Vault | None = None,
+    hash_key: bytes | str | None = None,
+    skip_keys: Iterable[str] = (),
 ) -> JsonMaskResult:
     m = _default_masker() if policy is None and hash_key is None else Masker(policy, hash_key=hash_key)
-    return m.mask_json(value, vault)
+    return m.mask_json(value, vault, skip_keys=skip_keys)
 
 
 # ---------------------------------------------------------------- unmasking

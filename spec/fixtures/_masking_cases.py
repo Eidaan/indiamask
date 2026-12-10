@@ -1,7 +1,7 @@
 import sys, json
 sys.path.insert(0, 'src')
 from indimask import Masker, Policy, Vault, unmask, StreamUnmasker
-T = "Name: Ravi Kumar, Aadhaar 2345 6789 0124 / 234567890124, PAN ABCPE1234F, UPI ravi.k@okaxis, mail ravi@example.com, call +91 98765 43210"
+T = "Name: Eidaan Ansari, Aadhaar 2345 6789 0124 / 234567890124, PAN ABCPE1234F, UPI eidaan.k@okaxis, mail eidaan@example.com, call +91 98765 43210"
 cases = []
 def m(id, text, policy, hash_key=None, note=""):
     r = Masker(Policy.from_dict(policy), hash_key=hash_key).mask(text)
@@ -19,7 +19,7 @@ m("same_value_same_token", "9876543210, +91 98765 43210 and 09876543210", {})
 m("custom_recognizer", "Employee EMP-004521 and PAN ABCPE1234F", {"custom": [{"type": "EMPLOYEE_ID", "pattern": "EMP-[0-9]{6}", "score": 0.9}], "entities": {"EMPLOYEE_ID": "redact"}})
 m("min_score_high", "ref 9876543210 and PAN ABCPE1234F", {"min_score": 0.9}, note="bare phone scores 0.6")
 m("zero_width_masked", "Aadhaar 2345​6789​0124 end", {})
-m("emoji", "🙂 PAN ABCPE1234F 🙂 ravi@ybl", {})
+m("emoji", "🙂 PAN ABCPE1234F 🙂 eidaan@ybl", {})
 with open('../spec/fixtures/masking.jsonl', 'w', encoding='utf-8') as f:
     for c in cases: f.write(json.dumps(c, ensure_ascii=False) + "\n")
 # unmask cases (vault built from masking T with default policy)

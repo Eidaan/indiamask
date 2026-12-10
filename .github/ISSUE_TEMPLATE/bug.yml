@@ -1,0 +1,23 @@
+name: Bug
+description: A crash, wrong output or a problem with the CLI, server or extension.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste real personal data, API keys or vaults.**"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps or code to reproduce
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Package, version and runtime
+      placeholder: python 1.0.0 on Python 3.12 / npm 1.0.0 on Node 22 / Chrome 131
+    validations: { required: true }

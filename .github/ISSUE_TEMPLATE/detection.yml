@@ -1,0 +1,31 @@
+name: Detection problem
+description: Something was masked that should not be, or was missed.
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real personal data.** Replace real values with synthetic ones of the same
+        shape (bench/generate.py makes values that pass the checksums) or with the names Mansi and Eidaan.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Missed (false negative), Wrongly masked (false positive), Wrong type]
+    validations: { required: true }
+  - type: textarea
+    id: text
+    attributes:
+      label: Synthetic example text
+      render: text
+    validations: { required: true }
+  - type: input
+    id: expected
+    attributes:
+      label: Expected entity type and value
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      placeholder: python 1.0.0 / npm 1.0.0 / extension 1.0.0
+    validations: { required: true }
