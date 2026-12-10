@@ -51,11 +51,11 @@ dev = [
 indimask = "indimask.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/Eidaan/indimask"
-Repository = "https://github.com/Eidaan/indimask"
-Issues = "https://github.com/Eidaan/indimask/issues"
-Changelog = "https://github.com/Eidaan/indimask/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/Eidaan/indimask/tree/main/docs"
+Homepage = "https://github.com/Eidaan/indiamask"
+Repository = "https://github.com/Eidaan/indiamask"
+Issues = "https://github.com/Eidaan/indiamask/issues"
+Changelog = "https://github.com/Eidaan/indiamask/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/Eidaan/indiamask/tree/main/docs"
 
 [tool.hatch.version]
 path = "src/indimask/_version.py"

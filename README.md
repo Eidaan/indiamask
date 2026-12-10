@@ -4,6 +4,8 @@ Find and reversibly mask Indian personal data (Aadhaar, PAN, GSTIN, UPI, IFSC, b
 phone numbers and 13 more types) before text reaches an LLM, a log file or a dataset. Get the
 real values back in the model's reply, on your side only.
 
+The packages are called `indimask` on PyPI and npm; this repository is `indiamask`.
+
 One detection spec, two first-class implementations (Python and TypeScript) that return
 identical results, plus a CLI, an HTTP API, drop-in OpenAI and Anthropic wrappers and a Chrome
 extension for ChatGPT, Claude, Gemini and Copilot.

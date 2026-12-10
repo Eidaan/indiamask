@@ -86,8 +86,8 @@ new Masker(Policy.fromJSON(await readFile("policy.json", "utf8")));
 
 Presets: `llm` (tokens, default), `logs` (keyed HMAC-SHA-256, irreversible), `display`
 (partial), `strict` (redact). Policy files follow
-[policy.schema.json](https://github.com/Eidaan/indimask/blob/main/spec/policy.schema.json); see the
-[policy guide](https://github.com/Eidaan/indimask/blob/main/docs/policy.md).
+[policy.schema.json](https://github.com/Eidaan/indiamask/blob/main/spec/policy.schema.json); see the
+[policy guide](https://github.com/Eidaan/indiamask/blob/main/docs/policy.md).
 
 ## Vaults
 
@@ -100,6 +100,6 @@ Python package and the HTTP API.
 
 Detection uses patterns, checksums and context, not a language model. A bare first name with
 no label, honorific or relation is not detected. See the
-[benchmark notes](https://github.com/Eidaan/indimask/blob/main/bench/README.md).
+[benchmark notes](https://github.com/Eidaan/indiamask/blob/main/bench/README.md).
 
 License: Apache-2.0.

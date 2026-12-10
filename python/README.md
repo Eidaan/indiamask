@@ -83,7 +83,7 @@ Masker(Policy.from_file("policy.yaml"))
 
 Presets: `llm` (tokens, default), `logs` (keyed hash), `display` (partial), `strict` (redact).
 A policy file can change the action, threshold or on/off state per type, allow known values
-and add custom recognizers; see the [policy guide](https://github.com/Eidaan/indimask/blob/main/docs/policy.md).
+and add custom recognizers; see the [policy guide](https://github.com/Eidaan/indiamask/blob/main/docs/policy.md).
 
 ## Vaults
 
@@ -127,12 +127,12 @@ Exit codes: 0 success, 1 PII found with `--fail-on-find`, 2 usage or input error
 
 `indimask serve` runs a FastAPI service with API keys, request size limits, Prometheus metrics
 and access logs that never contain the text. Configuration, endpoints and the Docker image are
-described in the [server guide](https://github.com/Eidaan/indimask/blob/main/docs/server.md).
+described in the [server guide](https://github.com/Eidaan/indiamask/blob/main/docs/server.md).
 
 ## Limits
 
 Detection uses patterns, checksums and context, not a language model. A bare first name with
 no label, honorific or relation is not detected. See the
-[benchmark notes](https://github.com/Eidaan/indimask/blob/main/bench/README.md).
+[benchmark notes](https://github.com/Eidaan/indiamask/blob/main/bench/README.md).
 
 License: Apache-2.0.

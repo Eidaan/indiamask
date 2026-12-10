@@ -45,5 +45,5 @@ First release.
   against 0.414 and 0.616 for a naive regex baseline; Python and TypeScript agree on every
   document.
 
-[Unreleased]: https://github.com/Eidaan/indimask/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Eidaan/indimask/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Eidaan/indiamask/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Eidaan/indiamask/releases/tag/v1.0.0

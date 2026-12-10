@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Eidaan/indimask/blob/main/spec/entities.schema.json",
+  "$id": "https://github.com/Eidaan/indiamask/blob/main/spec/entities.schema.json",
   "title": "indimask entity specification",
   "description": "Single source of truth for detection. Both the Python and TypeScript packages load a copy of this file.",
   "type": "object",

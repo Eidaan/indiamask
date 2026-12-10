@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Eidaan/indimask/blob/main/spec/policy.schema.json",
+  "$id": "https://github.com/Eidaan/indiamask/blob/main/spec/policy.schema.json",
   "title": "indimask policy",
   "description": "What to detect and how to replace it. Accepted by Policy.from_dict / Policy.fromObject, the CLI --policy flag and the server's INDIMASK_POLICY_FILE.",
   "type": "object",

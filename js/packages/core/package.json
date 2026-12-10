@@ -19,9 +19,13 @@
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "keywords": ["pii", "india", "aadhaar", "pan", "gstin", "upi", "dpdp", "llm", "redaction", "data-masking", "privacy"],
-  "repository": { "type": "git", "url": "git+https://github.com/Eidaan/indimask.git", "directory": "js/packages/core" },
-  "homepage": "https://github.com/Eidaan/indimask#readme",
-  "bugs": "https://github.com/Eidaan/indimask/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eidaan/indiamask.git",
+    "directory": "js/packages/core"
+  },
+  "homepage": "https://github.com/Eidaan/indiamask#readme",
+  "bugs": "https://github.com/Eidaan/indiamask/issues",
   "publishConfig": { "access": "public", "provenance": true },
   "scripts": {
     "gen": "node scripts/gen-spec.mjs",

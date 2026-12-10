@@ -20,7 +20,7 @@ docker run --rm -p 127.0.0.1:8080:8080 --env-file .env indimask
 ```
 
 [`docker-compose.yml`](../docker-compose.yml) adds a read-only root filesystem and drops all
-Linux capabilities. Release builds are also published to `ghcr.io/eidaan/indimask`.
+Linux capabilities. Release builds are also published to `ghcr.io/eidaan/indiamask`.
 
 ## Configuration
 

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/Eidaan/indimask/security/advisories/new
+    url: https://github.com/Eidaan/indiamask/security/advisories/new
     about: Report privately, not as an issue.
