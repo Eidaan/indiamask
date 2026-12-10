@@ -106,12 +106,35 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: js/package-lock.json
+      # Dev tools (vitest 5) need Node 20+. On Node 18 the published package is still checked:
+      # it is built with Node 22, then imported as ESM and CommonJS and run on Node 18.
       - run: npm ci
+        if: matrix.node != 18
       - run: npm run lint
+        if: matrix.node != 18
       - run: npm run typecheck
+        if: matrix.node != 18
       - run: npm test
+        if: matrix.node != 18
       - run: npm run build
+        if: matrix.node != 18
+      - uses: actions/setup-node@v4
+        if: matrix.node == 18
+        with:
+          node-version: 22
+      - name: Build with Node 22 for the Node 18 check
+        if: matrix.node == 18
+        run: npm ci && npm run build -w indimask
+      - uses: actions/setup-node@v4
+        if: matrix.node == 18
+        with:
+          node-version: 18
+      - name: Runtime smoke test on the built package
+        run: |
+          node --input-type=module -e "import {mask,unmask} from 'indimask'; const r = mask('PAN ABCPE1234F'); if (r.text !== 'PAN [PAN_1]' || unmask(r.text, r.vault) !== 'PAN ABCPE1234F') process.exit(1); console.log('esm ok', process.version)"
+          node -e "const {mask} = require('indimask'); if (mask('Aadhaar 2345 6789 0124').text !== 'Aadhaar [AADHAAR_1]') process.exit(1); console.log('cjs ok', process.version)"
       - name: Package contents
+        if: matrix.node != 18
         run: npm pack --dry-run -w indimask
       - name: Extension store zip
         if: matrix.node == 22
