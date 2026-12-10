@@ -1,0 +1,33 @@
+{
+  "name": "indimask",
+  "version": "1.0.0",
+  "description": "Find and reversibly mask Indian PII (Aadhaar, PAN, GSTIN, UPI, IFSC, bank accounts and more) before text reaches an LLM. Zero dependencies; works in Node, browsers, workers and edge runtimes.",
+  "license": "Apache-2.0",
+  "author": "Eidan Ansari",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["pii", "india", "aadhaar", "pan", "gstin", "upi", "dpdp", "llm", "redaction", "data-masking", "privacy"],
+  "repository": { "type": "git", "url": "git+https://github.com/Eidaan/indimask.git", "directory": "js/packages/core" },
+  "homepage": "https://github.com/Eidaan/indimask#readme",
+  "bugs": "https://github.com/Eidaan/indimask/issues",
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "gen": "node scripts/gen-spec.mjs",
+    "build": "npm run gen && rm -rf dist && tsc -p tsconfig.build.json && node scripts/build-cjs.mjs",
+    "test": "npm run gen && vitest run --coverage",
+    "typecheck": "npm run gen && tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}

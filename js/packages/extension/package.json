@@ -1,0 +1,6 @@
+{
+  "name": "indimask-extension",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "echo", "test": "echo", "typecheck": "echo" }
+}

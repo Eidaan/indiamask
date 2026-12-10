@@ -1,0 +1,20 @@
+{
+  "name": "indimask-workspace",
+  "private": true,
+  "workspaces": ["packages/core", "packages/extension"],
+  "scripts": {
+    "build": "npm run build -w indimask && npm run build -w indimask-extension",
+    "test": "npm test --workspaces",
+    "lint": "biome check .",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": { "node": ">=18" }
+}
