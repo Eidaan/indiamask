@@ -9,7 +9,10 @@
     "exactOptionalPropertyTypes": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["chrome"]
+    "types": ["chrome"],
+    "paths": {
+      "indimask": ["../core/src/index.ts"]
+    }
   },
   "include": ["src", "test"]
 }

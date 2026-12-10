@@ -1,6 +1,9 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  // Test against the core sources so the extension does not need a built core package.
+  resolve: { alias: { indimask: fileURLToPath(new URL("../core/src/index.ts", import.meta.url)) } },
   test: {
     environment: "happy-dom",
     include: ["test/**/*.test.ts"],
