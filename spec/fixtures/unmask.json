@@ -1,0 +1,91 @@
+{
+ "source_text": "Name: Ravi Kumar, Aadhaar 2345 6789 0124 / 234567890124, PAN ABCPE1234F, UPI ravi.k@okaxis, mail ravi@example.com, call +91 98765 43210",
+ "unmask": [
+  {
+   "id": "exact",
+   "text": "Sure [PERSON_1], your PAN [PAN_1] and Aadhaar [AADHAAR_1] are noted.",
+   "lenient": true,
+   "expected": "Sure Ravi Kumar, your PAN ABCPE1234F and Aadhaar 2345 6789 0124 are noted."
+  },
+  {
+   "id": "lenient_case_space",
+   "text": "[ pan_1 ] and [Aadhaar_1]",
+   "lenient": true,
+   "expected": "ABCPE1234F and 2345 6789 0124"
+  },
+  {
+   "id": "lenient_bare",
+   "text": "PAN_1 linked to UPI_ID_1; PAN_10 unknown; XPAN_1 not a token",
+   "lenient": true,
+   "expected": "ABCPE1234F linked to ravi.k@okaxis; PAN_10 unknown; XPAN_1 not a token"
+  },
+  {
+   "id": "strict_ignores_bare",
+   "text": "PAN_1 and [PAN_1]",
+   "lenient": false,
+   "expected": "PAN_1 and ABCPE1234F"
+  },
+  {
+   "id": "unknown_token",
+   "text": "[PAN_7] stays",
+   "lenient": true,
+   "expected": "[PAN_7] stays"
+  }
+ ],
+ "stream": [
+  {
+   "id": "split_bracket",
+   "chunks": [
+    "PAN is [PA",
+    "N_1",
+    "]. Aadhaar [AADHAAR_",
+    "1]"
+   ],
+   "expected": "PAN is ABCPE1234F. Aadhaar 2345 6789 0124"
+  },
+  {
+   "id": "split_bare",
+   "chunks": [
+    "linked to UPI_",
+    "ID_1 ok"
+   ],
+   "expected": "linked to ravi.k@okaxis ok"
+  },
+  {
+   "id": "char_by_char",
+   "chunks": [
+    "H",
+    "i",
+    " ",
+    "[",
+    "P",
+    "E",
+    "R",
+    "S",
+    "O",
+    "N",
+    "_",
+    "1",
+    "]",
+    ",",
+    " ",
+    "m",
+    "a",
+    "i",
+    "l",
+    " ",
+    "[",
+    "E",
+    "M",
+    "A",
+    "I",
+    "L",
+    "_",
+    "1",
+    "]",
+    "."
+   ],
+   "expected": "Hi Ravi Kumar, mail ravi@example.com."
+  }
+ ]
+}
