@@ -1,11 +1,14 @@
 name: Release
 
-# Runs only when a maintainer pushes a tag like v1.0.0. Each publish job uses a protected
-# environment (pypi, npm, ghcr) so nothing goes public until a reviewer approves it in GitHub.
+# Publishes only when a maintainer pushes a tag like v1.0.0. Each publish job runs in its own
+# environment (pypi, npm, ghcr); add required reviewers there to gate it behind an approval.
+# Running it by hand (workflow_dispatch) is a dry run: verify, CI and build, nothing published.
+# Build attestations and npm provenance need a public repository, so they switch on when it is.
 
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,11 +29,11 @@ jobs:
           persist-credentials: false
       - id: v
         run: |
-          tag="${GITHUB_REF_NAME#v}"
           py=$(python3 -c "import re;print(re.search(r'\"(.+)\"', open('python/src/indimask/_version.py').read()).group(1))")
           js=$(node -p "require('./js/packages/core/package.json').version")
           ext=$(node -p "require('./js/packages/extension/package.json').version")
           ts=$(sed -n 's/^export const VERSION = "\(.*\)";/\1/p' js/packages/core/src/index.ts)
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then tag="${GITHUB_REF_NAME#v}"; else tag="$py"; fi
           test "$tag" = "$ts"
           echo "tag=$tag python=$py npm=$js extension=$ext"
           test "$tag" = "$py" && test "$tag" = "$js" && test "$tag" = "$ext"
@@ -79,6 +82,7 @@ jobs:
       - name: Checksums
         run: cd dist && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/attest-build-provenance@v2
+        if: ${{ !github.event.repository.private }}
         with:
           subject-path: "dist/python/*, dist/npm/*, dist/extension/*"
       - uses: actions/upload-artifact@v4
@@ -90,6 +94,7 @@ jobs:
   pypi:
     name: Publish to PyPI
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -108,6 +113,7 @@ jobs:
   npm:
     name: Publish to npm
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     environment:
       name: npm
@@ -123,13 +129,19 @@ jobs:
         with:
           name: dist
           path: dist
-      - run: npm publish dist/npm/indimask-*.tgz --provenance --access public
+      - name: npm publish
+        run: |
+          provenance=""
+          if [ "$REPO_PRIVATE" = "false" ]; then provenance="--provenance"; fi
+          npm publish dist/npm/indimask-*.tgz --access public $provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
 
   image:
     name: Publish server image to GHCR
     needs: ci
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     environment:
       name: ghcr
@@ -167,6 +179,7 @@ jobs:
           sbom: true
           provenance: mode=max
       - uses: actions/attest-build-provenance@v2
+        if: ${{ !github.event.repository.private }}
         with:
           subject-name: ghcr.io/${{ github.repository }}
           subject-digest: ${{ steps.push.outputs.digest }}
@@ -175,6 +188,7 @@ jobs:
   github-release:
     name: GitHub release
     needs: [verify, pypi, npm, image]
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write

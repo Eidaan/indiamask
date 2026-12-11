@@ -5,7 +5,7 @@ Python, npm and Docker releases share one version number.
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-10
+## [1.0.0] - 2026-12-11
 
 First release.
 
