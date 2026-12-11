@@ -26,7 +26,7 @@
   },
   "homepage": "https://github.com/Eidaan/indiamask#readme",
   "bugs": "https://github.com/Eidaan/indiamask/issues",
-  "publishConfig": { "access": "public", "provenance": true },
+  "publishConfig": { "access": "public" },
   "scripts": {
     "gen": "node scripts/gen-spec.mjs",
     "build": "npm run gen && rm -rf dist && tsc -p tsconfig.build.json && node scripts/build-cjs.mjs",
