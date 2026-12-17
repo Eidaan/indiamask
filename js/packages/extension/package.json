@@ -15,7 +15,7 @@
     "indimask": "1.0.0"
   },
   "devDependencies": {
-    "@types/chrome": "^0.1.43",
+    "@types/chrome": "^0.3.10",
     "happy-dom": "^21.0.4"
   }
 }
